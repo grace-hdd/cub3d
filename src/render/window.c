@@ -40,8 +40,23 @@ void	put_pixel(t_img *img, int x, int y, int color)
 	*(unsigned int *)dst = color;
 }
 
+static void	destroy_textures(t_game *game)
+{
+	int	i;
+
+	i = 0;
+	while (i < NB_TEX)
+	{
+		if (game->textures[i].ptr)
+			mlx_destroy_image(game->mlx, game->textures[i].ptr);
+		game->textures[i].ptr = NULL;
+		i++;
+	}
+}
+
 void	destroy_window(t_game *game)
 {
+	destroy_textures(game);
 	if (game->img.ptr)
 		mlx_destroy_image(game->mlx, game->img.ptr);
 	if (game->win)

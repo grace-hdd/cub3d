@@ -72,6 +72,8 @@ typedef struct s_img
 	int		bpp;
 	int		line_len;
 	int		endian;
+	int		width;
+	int		height;
 }			t_img;
 
 typedef struct s_ray
@@ -105,6 +107,7 @@ typedef struct s_game
 	void		*mlx;
 	void		*win;
 	t_img		img;
+	t_img		textures[NB_TEX];
 	t_config	cfg;
 	t_map		map;
 	t_player	player;
@@ -141,6 +144,7 @@ void	init_player_view(t_game *game);
 int		init_window(t_game *game);
 void	put_pixel(t_img *img, int x, int y, int color);
 void	destroy_window(t_game *game);
+int		load_textures(t_game *game);
 int		close_game(t_game *game);
 int		key_press(int keycode, t_game *game);
 int		key_release(int keycode, t_game *game);

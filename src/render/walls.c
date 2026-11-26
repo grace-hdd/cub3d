@@ -19,7 +19,9 @@ static void	draw_wall_line(t_game *game, int x, t_ray *ray)
 	int	end;
 	int	y;
 
-	line_height = (int)(WIN_H / ray->perp_dist);
+	line_height = WIN_H;
+	if (ray->perp_dist > 1.0)
+		line_height = (int)(WIN_H / ray->perp_dist);
 	start = WIN_H / 2 - line_height / 2;
 	end = WIN_H / 2 + line_height / 2;
 	if (start < 0)
