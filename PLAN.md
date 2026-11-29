@@ -31,9 +31,10 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 4.2 DDA | Abdullah | Abdullah | |
 | 4.3 walls | Grace | Grace | Abdullah added a clamp for walls closer than 1 unit (int overflow) |
 | 5.1 load textures | Abdullah | Abdullah | |
+| 5.2 choose texture | Grace | **Abdullah** | done by Abdullah (Grace's turn) |
 | 6.1 input state | Grace | Grace | |
 
-Count: 22 of 33 tasks done (Abdullah 15, Grace 7). Left: Abdullah 5 (5.3, 6.2, 6.4, 7.2, 7.4), Grace 5 (5.2, 6.3, 7.1, 7.3, 8.1), both 1 (8.2). Next: 5.2 (Grace), then 5.3 (Abdullah, needs 5.2); 6.2 (Abdullah) can start now.
+Count: 23 of 33 tasks done (Abdullah 16, Grace 7). Left: Abdullah 5 (5.3, 6.2, 6.4, 7.2, 7.4), Grace 4 (6.3, 7.1, 7.3, 8.1), both 1 (8.2). Next: 5.3.
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
@@ -95,7 +96,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 | ID | Task | Driver | Done when |
 |---|---|---|---|
 | 5.1 | Load the 4 XPM files into images; error if loading fails; free at exit | Abdullah | all 4 load and are freed ✅ **DONE (Abdullah)** (`tests/test_textures.c`, see `explain/5.1-textures-load.md`) |
-| 5.2 | Choose the texture from the hit side and ray direction (N/S/E/W) | Grace | each face shows its own texture |
+| 5.2 | Choose the texture from the hit side and ray direction (N/S/E/W) | Grace | each face shows its own texture ✅ **DONE (Abdullah)** (`tests/test_wall_texture.c`, see `explain/5.2-texture-select.md`) |
 | 5.3 | Compute `wall_x`, `tex_x` and the `tex_y` step; draw the textured column; no mirrored textures | Abdullah | textures look correct from every side |
 
 ## Phase 6 – Controls

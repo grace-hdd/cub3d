@@ -1,0 +1,6 @@
+/* XPM */
+static char *yellow[] = {
+"1 1 1 1",
+"a c #FFFF00",
+"a"
+};

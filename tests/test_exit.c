@@ -45,10 +45,14 @@ static void	push_close(t_game *g)
 static int	run(char *name, int mode)
 {
 	t_game	g;
+	int		i;
 
 	init_game(&g);
-	if (init_window(&g))
-		return (1);
+	i = 0;
+	while (i < NB_TEX)
+		g.cfg.tex[i++] = ft_strdup("tests/textures/two_colors.xpm");
+	if (init_window(&g) || load_textures(&g))
+		return (free_game(&g), 1);
 	if (mode == 0)
 	{
 		push_key(&g, XK_Escape);

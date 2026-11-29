@@ -1,0 +1,6 @@
+/* XPM */
+static char *red[] = {
+"1 1 1 1",
+"a c #FF0000",
+"a"
+};
