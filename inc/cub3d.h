@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 23:50:50 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/11/07 23:53:11 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:34:44 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,18 @@ typedef struct s_game
 	int			map_start;
 	t_input		input;
 }				t_game;
+
+typedef struct s_slice
+{
+	t_img	*tex;
+	double	line_h;
+	double	top;
+	int		start;
+	int		end;
+	int		tex_x;
+	double	step;
+	double	tex_pos;
+}	t_slice;
 
 /* utils */
 int		print_error(char *msg);

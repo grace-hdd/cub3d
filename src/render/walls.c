@@ -6,43 +6,67 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:44:58 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/11/11 23:44:59 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:53:13 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/* temporary (until 5.3): the middle pixel of the texture colors the slice */
-static int	wall_color(t_game *game, t_ray *ray)
+static void	slice_bounds(t_slice *s, t_ray *ray)
 {
-	t_img	*tex;
+	double	dist;
 
-	tex = wall_texture(game, ray);
-	return (texture_pixel(tex, tex->width / 2, tex->height / 2));
+	dist = ray->perp_dist;
+	if (dist < 0.0001)
+		dist = 0.0001;
+	s->line_h = WIN_H / dist;
+	s->top = WIN_H / 2.0 - s->line_h / 2.0;
+	s->start = 0;
+	if (s->top > 0)
+		s->start = (int)s->top;
+	s->end = WIN_H;
+	if (s->top + s->line_h < WIN_H)
+		s->end = (int)(s->top + s->line_h);
+}
+
+static void	slice_tex_x(t_game *game, t_ray *ray, t_slice *s)
+{
+	double	wall_x;
+
+	if (ray->side == 0)
+		wall_x = game->player.y + ray->perp_dist * ray->dir_y;
+	else
+		wall_x = game->player.x + ray->perp_dist * ray->dir_x;
+	wall_x -= floor(wall_x);
+	s->tex_x = (int)(wall_x * s->tex->width);
+	if ((ray->side == 0 && ray->dir_x < 0)
+		|| (ray->side == 1 && ray->dir_y > 0))
+		s->tex_x = s->tex->width - s->tex_x - 1;
+	if (s->tex_x < 0)
+		s->tex_x = 0;
+	if (s->tex_x >= s->tex->width)
+		s->tex_x = s->tex->width - 1;
 }
 
 static void	draw_wall_line(t_game *game, int x, t_ray *ray)
 {
-	int	line_height;
-	int	start;
-	int	end;
-	int	y;
-	int	color;
+	t_slice	s;
+	int		y;
+	int		tex_y;
 
-	line_height = WIN_H;
-	if (ray->perp_dist > 1.0)
-		line_height = (int)(WIN_H / ray->perp_dist);
-	start = WIN_H / 2 - line_height / 2;
-	end = WIN_H / 2 + line_height / 2;
-	if (start < 0)
-		start = 0;
-	if (end >= WIN_H)
-		end = WIN_H - 1;
-	color = wall_color(game, ray);
-	y = start;
-	while (y <= end)
+	s.tex = wall_texture(game, ray);
+	slice_bounds(&s, ray);
+	slice_tex_x(game, ray, &s);
+	s.step = s.tex->height / s.line_h;
+	s.tex_pos = (s.start - s.top) * s.step;
+	y = s.start;
+	while (y < s.end)
 	{
-		put_pixel(&game->img, x, y, color);
+		tex_y = (int)s.tex_pos;
+		if (tex_y >= s.tex->height)
+			tex_y = s.tex->height - 1;
+		put_pixel(&game->img, x, y, texture_pixel(s.tex, s.tex_x, tex_y));
+		s.tex_pos += s.step;
 		y++;
 	}
 }
