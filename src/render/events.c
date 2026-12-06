@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:44:41 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/11/11 23:44:42 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:06:20 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ int	close_game(t_game *game)
 
 static int	render_frame(t_game *game)
 {
+	move_player(game);
 	draw_background(game);
 	draw_walls(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->img.ptr, 0, 0);

@@ -29,5 +29,6 @@ Add a new file here when a task is merged (name it `<id>-<name>.md`).
 | [5.2-texture-select.md](5.2-texture-select.md) | Choose the texture from the hit side | Abdullah |
 | [5.3-textured-walls.md](5.3-textured-walls.md) | Textured wall columns (`wall_x`, `tex_x`, `tex_y` step) | Grace |
 | [6.1-input-state.md](6.1-input-state.md) | Key state and the frame loop | Grace |
+| [6.2-movement.md](6.2-movement.md) | W/A/S/D movement with a wall check | Grace |
 
 Note about norminette: Grace's files carry the 42 header; Abdullah's files (tasks 0.x-1.5, `check_map.c`, `window.c`) do not, so `norminette` reports `INVALID_HEADER` on those. Every other norm error is still checked. With that header exception, `norminette src inc` is clean. "Done by" matches the Progress table in `PLAN.md`.

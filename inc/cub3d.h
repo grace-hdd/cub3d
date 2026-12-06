@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 23:50:50 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/04 22:34:44 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:10:09 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@
 # define SO 1
 # define WE 2
 # define EA 3
+# define MOVE_SPEED 0.05
+# define MARGIN 0.2
 
 typedef struct s_config
 {
@@ -167,6 +169,8 @@ void	run_game(t_game *game);
 void	draw_background(t_game *game);
 void	draw_walls(t_game *game);
 void	cast_ray(t_game *game, int x, t_ray *ray);
+int		is_wall(t_game *game, int x, int y);
+void	move_player(t_game *game);
 
 /* get_next_line */
 char	*get_next_line(int fd);

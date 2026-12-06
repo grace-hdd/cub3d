@@ -32,9 +32,11 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 4.3 walls | Grace | Grace | Abdullah added a clamp for walls closer than 1 unit (int overflow) |
 | 5.1 load textures | Abdullah | Abdullah | |
 | 5.2 choose texture | Grace | **Abdullah** | done by Abdullah (Grace's turn) |
+| 5.3 textured walls | Abdullah | **Grace** | taken by Grace; replaces the 4.3 height clamp; adds `textures/` test XPMs and `textures_nsew.cub` |
 | 6.1 input state | Grace | Grace | |
+| 6.2 movement | Abdullah | **Grace** | taken by Grace; `is_wall` from `raycast.c` is now shared with `move.c` |
 
-Count: 23 of 33 tasks done (Abdullah 16, Grace 7). Left: Abdullah 5 (5.3, 6.2, 6.4, 7.2, 7.4), Grace 4 (6.3, 7.1, 7.3, 8.1), both 1 (8.2). Next: 5.3.
+Count: 25 of 33 tasks done (Abdullah 16, Grace 9). Left: Abdullah 3 (6.4, 7.2, 7.4), Grace 4 (6.3, 7.1, 7.3, 8.1), both 1 (8.2). Next: 6.3 (Grace) and 6.4 (Abdullah), in parallel.
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
@@ -97,13 +99,13 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 |---|---|---|---|
 | 5.1 | Load the 4 XPM files into images; error if loading fails; free at exit | Abdullah | all 4 load and are freed ✅ **DONE (Abdullah)** (`tests/test_textures.c`, see `explain/5.1-textures-load.md`) |
 | 5.2 | Choose the texture from the hit side and ray direction (N/S/E/W) | Grace | each face shows its own texture ✅ **DONE (Abdullah)** (`tests/test_wall_texture.c`, see `explain/5.2-texture-select.md`) |
-| 5.3 | Compute `wall_x`, `tex_x` and the `tex_y` step; draw the textured column; no mirrored textures | Abdullah | textures look correct from every side |
+| 5.3 | Compute `wall_x`, `tex_x` and the `tex_y` step; draw the textured column; no mirrored textures | Grace (planned: Abdullah) | textures look correct from every side ✅ **DONE (Grace)** (see `explain/5.3-textured-walls.md`) |
 
 ## Phase 6 – Controls
 | ID | Task | Driver | Done when |
 |---|---|---|---|
 | 6.1 | Key press/release state (`mlx_hook` 2 and 3) and a per-frame loop hook | Grace | holding keys is smooth ✅ **DONE (Grace)** |
-| 6.2 | W/A/S/D movement with a wall check | Abdullah | cannot walk through walls |
+| 6.2 | W/A/S/D movement with a wall check | Grace (planned: Abdullah) | cannot walk through walls ✅ **DONE (Grace)** (see `explain/6.2-movement.md`) |
 | 6.3 | Left/right arrows rotate the view | Grace | smooth rotation, correct direction |
 | 6.4 | Frame timing with `gettimeofday` so speed does not depend on the machine | Abdullah | same feel at any frame rate |
 

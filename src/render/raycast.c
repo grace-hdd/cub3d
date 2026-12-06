@@ -6,14 +6,14 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:44:53 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/11/11 23:44:54 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:09:00 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 /* walls, spaces and anything outside the grid stop the ray */
-static int	is_wall(t_game *game, int x, int y)
+int	is_wall(t_game *game, int x, int y)
 {
 	char	c;
 
