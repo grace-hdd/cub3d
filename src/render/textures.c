@@ -12,12 +12,17 @@
 
 #include "cub3d.h"
 
-/* loads the 4 .xpm files (paths checked by the parser) into mlx images */
+/*
+** loads the 4 .xpm files (paths checked by the parser) into mlx images;
+** called before init_window, so a broken .xpm fails before any window opens
+*/
 int	load_textures(t_game *game)
 {
 	int		i;
 	t_img	*tex;
 
+	if (init_mlx(game))
+		return (1);
 	i = 0;
 	while (i < NB_TEX)
 	{

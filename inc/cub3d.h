@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 23:50:50 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/06 21:21:50 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 22:48:25 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,6 +158,7 @@ int		is_element_line(char *line);
 
 /* render */
 void	init_player_view(t_game *game);
+int		init_mlx(t_game *game);
 int		init_window(t_game *game);
 void	put_pixel(t_img *img, int x, int y, int color);
 void	destroy_window(t_game *game);

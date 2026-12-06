@@ -16,8 +16,6 @@ static int	parse_value(char **str, int *value)
 {
 	int	start;
 
-	while (is_space(**str))
-		(*str)++;
 	start = 0;
 	while ((*str)[start] >= '0' && (*str)[start] <= '9')
 		start++;
@@ -27,8 +25,6 @@ static int	parse_value(char **str, int *value)
 	if (*value < 0 || *value > 255)
 		return (1);
 	*str += start;
-	while (is_space(**str))
-		(*str)++;
 	return (0);
 }
 

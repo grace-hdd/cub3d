@@ -38,13 +38,16 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 6.3 rotation | Grace | Grace | |
 | 6.4 frame timing | Abdullah | **Grace** | taken by Grace; speeds are now per second |
 | 7.1 parser to game | Grace | Grace | already wired in `main.c`; new `irregular_nsew.cub` found 2 bugs: `copy_row` overflow, negative `tex_pos` (5.3) |
+| 7.2 bad input | Abdullah | **Grace** | taken by Grace; 22 new invalid maps, broken-XPM maps, argument and huge-map checks (55 in `run_parsing.sh`); textures now load before the window opens |
 
-Count: 28 of 33 tasks done (Abdullah 16, Grace 12). Left: Abdullah 2 (7.2, 7.4), Grace 2 (7.3, 8.1), both 1 (8.2). Next: 7.2 and 7.4 (Abdullah), 7.3 (Grace).
+Count: 29 of 33 tasks done (Abdullah 16, Grace 13). Left: Abdullah 1 (7.4), Grace 2 (7.3, 8.1), both 1 (8.2). Next: 7.4 (Abdullah), 7.3 (Grace).
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
 - Header rule is inconsistent (see Working rules).
-- Final valgrind run on a school machine (valgrind does not start here).
+- Final valgrind run on a school machine (valgrind does not start on Abdullah's machine; it works on Grace's and was used in 7.2).
+- Decided in 7.2: no spaces inside a color (`F 1, 2, 3` → `Error`).
+- To decide: a map file named only `.cub` is accepted. Keep or reject? (found in 7.2)
 - `tests/maps/{empty,sample,valid_min}.cub` are old stubs and unused: delete or reuse.
 
 ## Phase 0 – Project setup (added after review)
@@ -116,7 +119,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 | ID | Task | Driver | Done when |
 |---|---|---|---|
 | 7.1 | Connect parser to game (replace the hard-coded map) | Grace | our test maps run ✅ **DONE (Grace)** (see `explain/7.1-parser-to-game.md`) |
-| 7.2 | Bad-input test run: empty file, no player, open map, bad colors, missing texture, huge map, directory as argument | Abdullah | never crashes, always `Error\n` + message |
+| 7.2 | Bad-input test run: empty file, no player, open map, bad colors, missing texture, huge map, directory as argument | Grace (planned: Abdullah) | never crashes, always `Error\n` + message ✅ **DONE (Grace)** (see `explain/7.2-bad-input.md`) |
 | 7.3 | Full leak check, valgrind run on a school machine, norminette on all files, `make re` clean, Makefile does not relink | Grace | zero leaks, zero norm errors (ignoring `INVALID_HEADER`) |
 | 7.4 | Window behavior: minimize, switch windows, resize | Abdullah | stays smooth |
 

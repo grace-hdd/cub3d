@@ -30,7 +30,7 @@ int	main(int argc, char **argv)
 	if (check_map_closed(&game))
 		return (free_game(&game), 1);
 	init_player_view(&game);
-	if (init_window(&game) || load_textures(&game))
+	if (load_textures(&game) || init_window(&game))
 		return (free_game(&game), 1);
 	run_game(&game);
 	free_game(&game);

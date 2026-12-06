@@ -12,11 +12,21 @@
 
 #include "cub3d.h"
 
-int	init_window(t_game *game)
+/* connects to the display once; load_textures and init_window both call it */
+int	init_mlx(t_game *game)
 {
+	if (game->mlx)
+		return (0);
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (print_error("cannot connect to the display"));
+	return (0);
+}
+
+int	init_window(t_game *game)
+{
+	if (init_mlx(game))
+		return (1);
 	game->win = mlx_new_window(game->mlx, WIN_W, WIN_H, "cub3D");
 	if (!game->win)
 		return (print_error("cannot create the window"));

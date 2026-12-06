@@ -33,5 +33,6 @@ Add a new file here when a task is merged (name it `<id>-<name>.md`).
 | [6.3-rotation.md](6.3-rotation.md) | Rotate the view with the arrow keys | Grace |
 | [6.4-frame-timing.md](6.4-frame-timing.md) | Frame timing with `gettimeofday` | Grace |
 | [7.1-parser-to-game.md](7.1-parser-to-game.md) | Parser to game check; `copy_row` and `tex_pos` fixes | Grace |
+| [7.2-bad-input.md](7.2-bad-input.md) | Bad-input tests; textures load before the window | Grace |
 
 Note about norminette: Grace's files carry the 42 header; Abdullah's files (tasks 0.x-1.5, `check_map.c`, `window.c`) do not, so `norminette` reports `INVALID_HEADER` on those. Every other norm error is still checked. With that header exception, `norminette src inc` is clean. "Done by" matches the Progress table in `PLAN.md`.
