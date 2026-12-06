@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 23:50:50 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/06 20:57:30 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:21:50 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <fcntl.h>
 # include <stdio.h>
 # include "mlx.h"
+# include <sys/time.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
@@ -39,9 +40,9 @@
 # define SO 1
 # define WE 2
 # define EA 3
-# define MOVE_SPEED 0.05
+# define MOVE_SPEED 3.0
 # define MARGIN 0.2
-# define ROT_SPEED 0.03
+# define ROT_SPEED 2.0
 
 typedef struct s_config
 {
@@ -118,6 +119,7 @@ typedef struct s_game
 	int			nb_lines;
 	int			map_start;
 	t_input		input;
+	double		last_time;
 }				t_game;
 
 typedef struct s_slice
@@ -171,7 +173,7 @@ void	draw_background(t_game *game);
 void	draw_walls(t_game *game);
 void	cast_ray(t_game *game, int x, t_ray *ray);
 int		is_wall(t_game *game, int x, int y);
-void	move_player(t_game *game);
+void	move_player(t_game *game, double dt);
 
 /* get_next_line */
 char	*get_next_line(int fd);

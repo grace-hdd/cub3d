@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:10:30 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/06 21:01:08 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:21:32 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,23 +43,25 @@ static void	rotate_player(t_player *p, double a)
 	p->plane_y = old_x * sin(a) + p->plane_y * cos(a);
 }
 
-void	move_player(t_game *game)
+void	move_player(t_game *game, double dt)
 {
 	t_player	*p;
 	t_input		*in;
+	double		m;
 
 	p = &game->player;
 	in = &game->input;
+	m = MOVE_SPEED * dt;
 	if (in->w)
-		try_move(game, p->dir_x * MOVE_SPEED, p->dir_y * MOVE_SPEED);
+		try_move(game, p->dir_x * m, p->dir_y * m);
 	if (in->s)
-		try_move(game, -p->dir_x * MOVE_SPEED, -p->dir_y * MOVE_SPEED);
+		try_move(game, -p->dir_x * m, -p->dir_y * m);
 	if (in->d)
-		try_move(game, -p->dir_y * MOVE_SPEED, p->dir_x * MOVE_SPEED);
+		try_move(game, -p->dir_y * m, p->dir_x * m);
 	if (in->a)
-		try_move(game, p->dir_y * MOVE_SPEED, -p->dir_x * MOVE_SPEED);
+		try_move(game, p->dir_y * m, -p->dir_x * m);
 	if (in->right)
-		rotate_player(p, ROT_SPEED);
+		rotate_player(p, ROT_SPEED * dt);
 	if (in->left)
-		rotate_player(p, -ROT_SPEED);
+		rotate_player(p, -ROT_SPEED * dt);
 }
