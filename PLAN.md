@@ -35,8 +35,9 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 5.3 textured walls | Abdullah | **Grace** | taken by Grace; replaces the 4.3 height clamp; adds `textures/` test XPMs and `textures_nsew.cub` |
 | 6.1 input state | Grace | Grace | |
 | 6.2 movement | Abdullah | **Grace** | taken by Grace; `is_wall` from `raycast.c` is now shared with `move.c` |
+| 6.3 rotation | Grace | Grace | |
 
-Count: 25 of 33 tasks done (Abdullah 16, Grace 9). Left: Abdullah 3 (6.4, 7.2, 7.4), Grace 4 (6.3, 7.1, 7.3, 8.1), both 1 (8.2). Next: 6.3 (Grace) and 6.4 (Abdullah), in parallel.
+Count: 26 of 33 tasks done (Abdullah 16, Grace 10). Left: Abdullah 3 (6.4, 7.2, 7.4), Grace 3 (7.1, 7.3, 8.1), both 1 (8.2). Next: 6.4 (Abdullah) and 7.1 (Grace), in parallel.
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
@@ -106,7 +107,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 |---|---|---|---|
 | 6.1 | Key press/release state (`mlx_hook` 2 and 3) and a per-frame loop hook | Grace | holding keys is smooth ✅ **DONE (Grace)** |
 | 6.2 | W/A/S/D movement with a wall check | Grace (planned: Abdullah) | cannot walk through walls ✅ **DONE (Grace)** (see `explain/6.2-movement.md`) |
-| 6.3 | Left/right arrows rotate the view | Grace | smooth rotation, correct direction |
+| 6.3 | Left/right arrows rotate the view | Grace | smooth rotation, correct direction ✅ **DONE (Grace)** (see `explain/6.3-rotation.md`) |
 | 6.4 | Frame timing with `gettimeofday` so speed does not depend on the machine | Abdullah | same feel at any frame rate |
 
 ## Phase 7 – Integration and hardening

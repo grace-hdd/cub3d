@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 23:50:50 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/05 19:10:09 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:57:30 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@
 # define EA 3
 # define MOVE_SPEED 0.05
 # define MARGIN 0.2
+# define ROT_SPEED 0.03
 
 typedef struct s_config
 {

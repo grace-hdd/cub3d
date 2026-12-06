@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:10:30 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/06 20:40:37 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:01:08 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,18 @@ static void	try_move(t_game *game, double dx, double dy)
 		p->y += dy;
 }
 
+static void	rotate_player(t_player *p, double a)
+{
+	double	old_x;
+
+	old_x = p->dir_x;
+	p->dir_x = p->dir_x * cos(a) - p->dir_y * sin(a);
+	p->dir_y = old_x * sin(a) + p->dir_y * cos(a);
+	old_x = p->plane_x;
+	p->plane_x = p->plane_x * cos(a) - p->plane_y * sin(a);
+	p->plane_y = old_x * sin(a) + p->plane_y * cos(a);
+}
+
 void	move_player(t_game *game)
 {
 	t_player	*p;
@@ -46,4 +58,8 @@ void	move_player(t_game *game)
 		try_move(game, -p->dir_y * MOVE_SPEED, p->dir_x * MOVE_SPEED);
 	if (in->a)
 		try_move(game, p->dir_y * MOVE_SPEED, -p->dir_x * MOVE_SPEED);
+	if (in->right)
+		rotate_player(p, ROT_SPEED);
+	if (in->left)
+		rotate_player(p, -ROT_SPEED);
 }
