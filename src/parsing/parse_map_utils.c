@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:45:24 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/11/11 23:45:25 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:43:14 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,17 @@ int	map_width(t_game *game, int end)
 
 void	copy_row(t_game *game, int row, int width)
 {
-	int	i;
+	char	*line;
+	int		len;
+	int		i;
 
+	line = game->lines[game->map_start + row];
+	len = ft_strlen(line);
 	i = 0;
 	while (i < width)
 	{
-		if (game->lines[game->map_start + row][i])
-			game->map.grid[row][i] = game->lines[game->map_start + row][i];
+		if (i < len)
+			game->map.grid[row][i] = line[i];
 		else
 			game->map.grid[row][i] = ' ';
 		i++;

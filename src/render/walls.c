@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 23:44:58 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/04 22:53:13 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:54:21 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ static void	draw_wall_line(t_game *game, int x, t_ray *ray)
 	slice_tex_x(game, ray, &s);
 	s.step = s.tex->height / s.line_h;
 	s.tex_pos = (s.start - s.top) * s.step;
+	if (s.tex_pos < 0)
+		s.tex_pos = 0;
 	y = s.start;
 	while (y < s.end)
 	{
