@@ -41,8 +41,9 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 7.2 bad input | Abdullah | **Grace** | taken by Grace; 22 new invalid maps, broken-XPM maps, argument and huge-map checks (55 in `run_parsing.sh`); textures now load before the window opens |
 | 7.3 leaks and norm | Grace | Grace | valgrind clean on parser and game (one MiniLibX-internal error, see explain); norm clean with headers everywhere; school-machine valgrind run still to do |
 | 7.4 window behavior | Abdullah | **Grace** | taken by Grace; fixed a key staying held after switching windows (`FocusOut` hook clears the keys); resize can't crash; minimize still to check by hand on a school machine |
+| 8.1 README | Grace | Grace | Description, Instructions (build, run, controls, `.cub` format, tests), Resources and how AI was used |
 
-Count: 31 of 33 tasks done (Abdullah 16, Grace 15). Left: Grace 1 (8.1), both 1 (8.2). Next: 8.1 (Grace).
+Count: 32 of 33 tasks done (Abdullah 16, Grace 16). Left: both 1 (8.2). Next: 8.2 (both).
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
@@ -128,7 +129,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 ## Phase 8 – README and defense prep
 | ID | Task | Driver | Done when |
 |---|---|---|---|
-| 8.1 | `README.md`: first line in italics *This project has been created as part of the 42 curriculum by <login1>, <login2>*, then Description, Instructions, Resources (including how AI was used) | Grace | all required sections, in English |
+| 8.1 | `README.md`: first line in italics *This project has been created as part of the 42 curriculum by <login1>, <login2>*, then Description, Instructions, Resources (including how AI was used) | Grace | all required sections, in English ✅ **DONE (Grace)** |
 | 8.2 | Each of us walks the other through parsing, DDA and texturing | both | both can answer "why this line?" |
 
 ## Phase 9 – Bonus (decide after Phase 8)
