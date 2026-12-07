@@ -16,8 +16,9 @@ BIN=$TMP/cub3d_asan
 GAME=$TMP/cub3d_game_asan
 trap 'rm -rf "$TMP"' EXIT
 
-make -s -C libft >/dev/null || exit 1
-make -s -C minilibx-linux >/dev/null 2>&1
+# build the libraries through our Makefile: only if missing, so the next
+# `make` does not relink cub3D (minilibx's own Makefile always rebuilds)
+make -s libft/libft.a minilibx-linux/libmlx.a >/dev/null 2>&1 || exit 1
 cc -g -std=gnu17 -fsanitize=address,undefined -Iinc -Ilibft -Iminilibx-linux \
 	tests/parse_main.c src/parsing/*.c src/render/*.c src/utils/*.c \
 	libft/libft.a minilibx-linux/libmlx.a -lXext -lX11 -lm -o "$BIN" || exit 1
