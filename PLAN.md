@@ -9,7 +9,7 @@
 - **Commit on `main`, no task branches.** Commit a task only when its "Done when" is met, with the message `task <id> > <what>` (e.g. `task 2.1 > find the player`).
 - **Before every commit:** `norminette src inc` shows no errors (every file has the 42 header), `make` builds with `-Wall -Wextra -Werror`, no leaks.
 - **Understand before you commit.** If code was written with help (a teammate, a peer, or an AI tool), both of us must be able to explain every line. This is a graded rule.
-- **Leaks:** valgrind does not start on Abdullah's machine (glibc too new), so our test scripts (`tests/run_parsing.sh`, `tests/test_pixel.c`) compile with AddressSanitizer (`-fsanitize=address`). Do a final valgrind run on a school machine.
+- **Leaks:** valgrind does not start on Abdullah's machine (glibc too new), so our test scripts compiled with AddressSanitizer (`-fsanitize=address`); they were removed with `tests/` before submission (still in git history). Do a final valgrind run on a school machine.
 
 ## Progress (who finished what)
 Updated from `git log`. "Planned" is the driver in the phase tables; the last column is who actually did it.
@@ -50,7 +50,7 @@ Count: 32 of 33 tasks done (Abdullah 16, Grace 16). Left: both 1 (8.2). Next: 8.
 - ~~Header rule is inconsistent~~ fixed: every file in `src` and `inc` now has the 42 header; `norminette src inc libft` is all `OK!` (checked in 7.3).
 - Final valgrind run on a school machine (valgrind does not start on Abdullah's machine; it works on Grace's and was used in 7.2).
 - Decided in 7.2: no spaces inside a color (`F 1, 2, 3` → `Error`).
-- To decide: a map file named only `.cub` is accepted. Keep or reject? (found in 7.2)
+- ~~To decide: a map file named only `.cub` is accepted~~ decided: rejected, also inside a folder (`maps/.cub`) (`has_cub_extension` in `check_args.c`).
 - ~~`tests/maps/{empty,sample,valid_min}.cub` are old stubs and unused~~ deleted.
 - `tests/` deleted before submission: 10 example maps kept in `maps/valid/` and `maps/invalid/`. `tests/run_parsing.sh`, the test programs and the test textures are only in git history now (before this commit).
 

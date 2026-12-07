@@ -17,7 +17,7 @@ static int	has_cub_extension(char *path)
 	size_t	len;
 
 	len = ft_strlen(path);
-	if (len <= 4)
+	if (len <= 4 || path[len - 5] == '/')
 		return (0);
 	return (ft_strncmp(path + len - 4, ".cub", 4) == 0);
 }
