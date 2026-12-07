@@ -6,9 +6,9 @@
 
 ## Working rules
 - **Pair on everything.** Each task has a driver (writes and commits) and a navigator (reads, questions, tests). The driver alternates as listed below.
-- **One git branch per task:** `task/<id>-<name>` (e.g. `task/2.1-player`). Merge into `main` only when the task's "Done when" is met.
-- **Before every merge:** `norminette src inc` shows no errors (except `INVALID_HEADER` on files without the 42 header; Grace's files have it, Abdullah's do not: decide one rule), `make` builds with `-Wall -Wextra -Werror`, no leaks.
-- **Understand before you merge.** If code was written with help (a teammate, a peer, or an AI tool), both of us must be able to explain every line. This is a graded rule.
+- **Commit on `main`, no task branches.** Commit a task only when its "Done when" is met, with the message `task <id> > <what>` (e.g. `task 2.1 > find the player`).
+- **Before every commit:** `norminette src inc` shows no errors (every file has the 42 header), `make` builds with `-Wall -Wextra -Werror`, no leaks.
+- **Understand before you commit.** If code was written with help (a teammate, a peer, or an AI tool), both of us must be able to explain every line. This is a graded rule.
 - **Leaks:** valgrind does not start on Abdullah's machine (glibc too new), so our test scripts (`tests/run_parsing.sh`, `tests/test_pixel.c`) compile with AddressSanitizer (`-fsanitize=address`). Do a final valgrind run on a school machine.
 
 ## Progress (who finished what)
@@ -39,12 +39,13 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 6.4 frame timing | Abdullah | **Grace** | taken by Grace; speeds are now per second |
 | 7.1 parser to game | Grace | Grace | already wired in `main.c`; new `irregular_nsew.cub` found 2 bugs: `copy_row` overflow, negative `tex_pos` (5.3) |
 | 7.2 bad input | Abdullah | **Grace** | taken by Grace; 22 new invalid maps, broken-XPM maps, argument and huge-map checks (55 in `run_parsing.sh`); textures now load before the window opens |
+| 7.3 leaks and norm | Grace | Grace | valgrind clean on parser and game (one MiniLibX-internal error, see explain); norm clean with headers everywhere; school-machine valgrind run still to do |
 
-Count: 29 of 33 tasks done (Abdullah 16, Grace 13). Left: Abdullah 1 (7.4), Grace 2 (7.3, 8.1), both 1 (8.2). Next: 7.4 (Abdullah), 7.3 (Grace).
+Count: 30 of 33 tasks done (Abdullah 16, Grace 14). Left: Abdullah 1 (7.4), Grace 1 (8.1), both 1 (8.2). Next: 7.4 (Abdullah), 8.1 (Grace).
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
-- Header rule is inconsistent (see Working rules).
+- ~~Header rule is inconsistent~~ fixed: every file in `src` and `inc` now has the 42 header; `norminette src inc libft` is all `OK!` (checked in 7.3).
 - Final valgrind run on a school machine (valgrind does not start on Abdullah's machine; it works on Grace's and was used in 7.2).
 - Decided in 7.2: no spaces inside a color (`F 1, 2, 3` → `Error`).
 - To decide: a map file named only `.cub` is accepted. Keep or reject? (found in 7.2)
@@ -66,7 +67,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 - Norm limits: max 25 lines per function, max 5 functions per file, max 4 parameters. Plan files accordingly (e.g. `parse_texture.c`, `parse_color.c`, `parse_map.c`).
 - `parse_elements` (1.5) is the parsing entry point called by `main`; 1.6 and 2.x are added after it. Element lines after the map start are rejected there, but bad characters and empty lines inside the map are 1.6's job.
 - Color values take 1-3 digits only (`ft_atoi` has no overflow guard); `0000` is rejected on purpose.
-- Document each task in its own file in `explain/` (`<id>-<name>.md`) when it is merged.
+- Document each task in its own file in `explain/` (`<id>-<name>.md`) when it is committed.
 
 ## Phase 1 – Parsing the config
 | ID | Task | Driver | Done when |
@@ -120,7 +121,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 |---|---|---|---|
 | 7.1 | Connect parser to game (replace the hard-coded map) | Grace | our test maps run ✅ **DONE (Grace)** (see `explain/7.1-parser-to-game.md`) |
 | 7.2 | Bad-input test run: empty file, no player, open map, bad colors, missing texture, huge map, directory as argument | Grace (planned: Abdullah) | never crashes, always `Error\n` + message ✅ **DONE (Grace)** (see `explain/7.2-bad-input.md`) |
-| 7.3 | Full leak check, valgrind run on a school machine, norminette on all files, `make re` clean, Makefile does not relink | Grace | zero leaks, zero norm errors (ignoring `INVALID_HEADER`) |
+| 7.3 | Full leak check, valgrind run on a school machine, norminette on all files, `make re` clean, Makefile does not relink | Grace | zero leaks, zero norm errors (ignoring `INVALID_HEADER`) ✅ **DONE (Grace)** (see `explain/7.3-leaks-and-norm.md`; school-machine valgrind run still to do) |
 | 7.4 | Window behavior: minimize, switch windows, resize | Abdullah | stays smooth |
 
 ## Phase 8 – README and defense prep
