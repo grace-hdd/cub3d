@@ -87,15 +87,15 @@ C 225,30,0
 
 ### Tests
 
+`maps/valid/` and `maps/invalid/` hold a few example maps to try by hand:
+
 ```sh
-tests/run_parsing.sh
+./cub3D maps/valid/irregular_nsew.cub   # opens the game
+./cub3D maps/invalid/hole_in_wall.cub   # Error + "the map is not closed by walls"
 ```
 
-This builds the parser with AddressSanitizer and runs every map in
-`tests/maps/valid/` (must be accepted) and `tests/maps/invalid/` (must print
-`Error` and exit with 1). It also tests bad arguments and a generated
-1000×1000 map. The maps in `tests/maps/invalid_load/` have broken textures and
-need a display.
+Every map in `maps/invalid/` must print `Error` and a message, then exit
+with 1.
 
 ## Resources
 

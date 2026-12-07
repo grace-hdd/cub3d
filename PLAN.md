@@ -51,7 +51,8 @@ Count: 32 of 33 tasks done (Abdullah 16, Grace 16). Left: both 1 (8.2). Next: 8.
 - Final valgrind run on a school machine (valgrind does not start on Abdullah's machine; it works on Grace's and was used in 7.2).
 - Decided in 7.2: no spaces inside a color (`F 1, 2, 3` → `Error`).
 - To decide: a map file named only `.cub` is accepted. Keep or reject? (found in 7.2)
-- `tests/maps/{empty,sample,valid_min}.cub` are old stubs and unused: delete or reuse.
+- ~~`tests/maps/{empty,sample,valid_min}.cub` are old stubs and unused~~ deleted.
+- `tests/` deleted before submission: 10 example maps kept in `maps/valid/` and `maps/invalid/`. `tests/run_parsing.sh`, the test programs and the test textures are only in git history now (before this commit).
 
 ## Phase 0 – Project setup (added after review)
 The repo had gaps that block every later phase: `cub3d.h` sat in the root while the Makefile and norminette use `inc/`, `main.c` was empty, libft had no `get_next_line`, and MLX does not compile with a new gcc (C23 default).
