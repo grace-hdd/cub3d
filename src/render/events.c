@@ -48,6 +48,7 @@ void	run_game(t_game *game)
 {
 	mlx_hook(game->win, 2, 1L << 0, key_press, game);
 	mlx_hook(game->win, 3, 1L << 1, key_release, game);
+	mlx_hook(game->win, 10, 1L << 21, focus_lost, game);
 	mlx_hook(game->win, 17, 0, close_game, game);
 	mlx_loop_hook(game->mlx, render_frame, game);
 	game->last_time = get_time();

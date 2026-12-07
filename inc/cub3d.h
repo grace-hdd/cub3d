@@ -169,6 +169,7 @@ int		texture_pixel(t_img *tex, int x, int y);
 int		close_game(t_game *game);
 int		key_press(int keycode, t_game *game);
 int		key_release(int keycode, t_game *game);
+int		focus_lost(t_game *game);
 void	run_game(t_game *game);
 void	draw_background(t_game *game);
 void	draw_walls(t_game *game);

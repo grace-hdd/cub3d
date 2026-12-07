@@ -40,8 +40,9 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 7.1 parser to game | Grace | Grace | already wired in `main.c`; new `irregular_nsew.cub` found 2 bugs: `copy_row` overflow, negative `tex_pos` (5.3) |
 | 7.2 bad input | Abdullah | **Grace** | taken by Grace; 22 new invalid maps, broken-XPM maps, argument and huge-map checks (55 in `run_parsing.sh`); textures now load before the window opens |
 | 7.3 leaks and norm | Grace | Grace | valgrind clean on parser and game (one MiniLibX-internal error, see explain); norm clean with headers everywhere; school-machine valgrind run still to do |
+| 7.4 window behavior | Abdullah | **Grace** | taken by Grace; fixed a key staying held after switching windows (`FocusOut` hook clears the keys); resize can't crash; minimize still to check by hand on a school machine |
 
-Count: 30 of 33 tasks done (Abdullah 16, Grace 14). Left: Abdullah 1 (7.4), Grace 1 (8.1), both 1 (8.2). Next: 7.4 (Abdullah), 8.1 (Grace).
+Count: 31 of 33 tasks done (Abdullah 16, Grace 15). Left: Grace 1 (8.1), both 1 (8.2). Next: 8.1 (Grace).
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
@@ -122,7 +123,7 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 | 7.1 | Connect parser to game (replace the hard-coded map) | Grace | our test maps run ✅ **DONE (Grace)** (see `explain/7.1-parser-to-game.md`) |
 | 7.2 | Bad-input test run: empty file, no player, open map, bad colors, missing texture, huge map, directory as argument | Grace (planned: Abdullah) | never crashes, always `Error\n` + message ✅ **DONE (Grace)** (see `explain/7.2-bad-input.md`) |
 | 7.3 | Full leak check, valgrind run on a school machine, norminette on all files, `make re` clean, Makefile does not relink | Grace | zero leaks, zero norm errors (ignoring `INVALID_HEADER`) ✅ **DONE (Grace)** (see `explain/7.3-leaks-and-norm.md`; school-machine valgrind run still to do) |
-| 7.4 | Window behavior: minimize, switch windows, resize | Abdullah | stays smooth |
+| 7.4 | Window behavior: minimize, switch windows, resize | Grace (planned: Abdullah) | stays smooth ✅ **DONE (Grace)** (see `explain/7.4-window-behavior.md`; minimize to check by hand on a school machine) |
 
 ## Phase 8 – README and defense prep
 | ID | Task | Driver | Done when |

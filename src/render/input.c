@@ -41,3 +41,11 @@ int	key_release(int keycode, t_game *game)
 	set_key_state(&game->input, keycode, 0);
 	return (0);
 }
+
+/* the window lost focus (alt-tab, click elsewhere, minimize): key releases
+   now go to another window, so forget every held key */
+int	focus_lost(t_game *game)
+{
+	ft_bzero(&game->input, sizeof(t_input));
+	return (0);
+}
