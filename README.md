@@ -45,7 +45,7 @@ make re     # fclean + all
 ### Run
 
 ```sh
-./cub3D maps/haunted_school.cub
+./cub3D maps/minecraft.cub
 ```
 
 ### Controls
