@@ -139,7 +139,7 @@ Candidates: wall collisions (partly done in 6.2), minimap, mouse look, doors, an
 | ID | Task | Driver | Done when |
 |---|---|---|---|
 | 9.1 | `make bonus` rule; wall collisions with the player's whole square (`move_bonus.c`); scrolling minimap (`minimap_bonus.c`) | Grace | no clipping into wall corners, minimap follows the player, norm clean, no relink ✅ **DONE (Grace)** (see `explain/9.1-collisions-and-minimap.md`) |
-| 9.2 | Mouse look | | |
+| 9.2 | Mouse look (`mouse_bonus.c`): turn with the mouse, cursor hidden and kept in the window while it has the focus | Grace | moving the mouse turns the view at any speed, the cursor is given back on focus loss, norm clean ✅ **DONE (Grace)** (see `explain/9.2-mouse-look.md`) |
 | 9.3 | Doors that open and close | | |
 | 9.4 | Animated sprites | | |
 

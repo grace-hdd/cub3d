@@ -6,14 +6,12 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:00:00 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/09 12:00:00 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:00:00 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-/* the player is a square of half-side MARGIN: blocked if any of its
-   4 corners would be inside a wall */
 static int	hits_wall(t_game *game, double x, double y)
 {
 	return (is_wall(game, (int)(x - MARGIN), (int)(y - MARGIN))
@@ -22,7 +20,6 @@ static int	hits_wall(t_game *game, double x, double y)
 		|| is_wall(game, (int)(x + MARGIN), (int)(y + MARGIN)));
 }
 
-/* x then y, each on its own: a blocked axis stops, the other one slides */
 static void	try_move(t_game *game, double dx, double dy)
 {
 	t_player	*p;
@@ -34,7 +31,7 @@ static void	try_move(t_game *game, double dx, double dy)
 		p->y += dy;
 }
 
-static void	rotate_player(t_player *p, double a)
+void	rotate_player(t_player *p, double a)
 {
 	double	old_x;
 

@@ -12,7 +12,6 @@
 
 #include "cub3d_bonus.h"
 
-/* color of the map cell under the point (wx, wy), in map units */
 static int	cell_color(t_game *game, double wx, double wy)
 {
 	char	c;
@@ -45,8 +44,6 @@ static void	fill_square(t_img *img, int pos, int size, int color)
 	}
 }
 
-/* each minimap pixel shows the map cell at its distance from the player:
-   the player stays in the middle and the map scrolls under them */
 static void	draw_cells(t_game *game)
 {
 	int		px;
@@ -70,7 +67,6 @@ static void	draw_cells(t_game *game)
 	}
 }
 
-/* a round dot in the middle of the minimap */
 static void	draw_dot(t_img *img, int c)
 {
 	int	x;
@@ -90,7 +86,6 @@ static void	draw_dot(t_img *img, int c)
 	}
 }
 
-/* border, cells, then the player: a dot and a line where they look */
 void	draw_minimap(t_game *game)
 {
 	int		c;

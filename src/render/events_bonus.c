@@ -6,13 +6,12 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:00:00 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/09 12:00:00 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:00:00 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-/* stops mlx_loop; main then frees everything with free_game */
 int	close_game(t_game *game)
 {
 	mlx_loop_end(game->mlx);
@@ -37,6 +36,7 @@ static int	render_frame(t_game *game)
 	game->last_time = now;
 	if (dt > 0.1)
 		dt = 0.1;
+	mouse_look(game);
 	move_player(game, dt);
 	draw_background(game);
 	draw_walls(game);
@@ -49,7 +49,9 @@ void	run_game(t_game *game)
 {
 	mlx_hook(game->win, 2, 1L << 0, key_press, game);
 	mlx_hook(game->win, 3, 1L << 1, key_release, game);
-	mlx_hook(game->win, 10, 1L << 21, focus_lost, game);
+	mlx_hook(game->win, 4, 1L << 2, mouse_click, game);
+	mlx_hook(game->win, 9, 1L << 21, mouse_capture, game);
+	mlx_hook(game->win, 10, 1L << 21, mouse_release, game);
 	mlx_hook(game->win, 17, 0, close_game, game);
 	mlx_loop_hook(game->mlx, render_frame, game);
 	game->last_time = get_time();

@@ -29,14 +29,11 @@ COMMON = main.c \
 	utils/error.c utils/get_next_line.c utils/get_next_line_utils.c
 
 SRCS = $(COMMON) render/events.c render/move.c
-BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c
+BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c render/mouse_bonus.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
-# both builds make the same cub3D; the stamp files remember which one it is,
-# so `make` after `make bonus` (or the other way) relinks, and running the
-# same rule twice does nothing
 ifeq ($(wildcard $(NAME)),)
 $(shell rm -f $(OBJ_DIR)/.mandatory $(OBJ_DIR)/.bonus)
 endif

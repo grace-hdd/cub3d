@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 23:50:50 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/06 22:48:25 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:00:00 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,8 @@ typedef struct s_input
 	int	d;
 	int	left;
 	int	right;
+	int	mouse;
+	int	mouse_x;
 }			t_input;
 
 typedef struct s_game

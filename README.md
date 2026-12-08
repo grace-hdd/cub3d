@@ -63,8 +63,9 @@ make bonus  # builds cub3D with the bonus part (see below)
 | `←` / `→` | turn left / right |
 | `ESC` or the window's close button | quit |
 
-With `make bonus`, a minimap in the top-left corner shows the map around the
-player (see Bonus below).
+With `make bonus`, moving the mouse left or right also turns the view, and a
+minimap in the top-left corner shows the map around the player (see Bonus
+below). Click in the window if the mouse does not turn the view yet.
 
 ### Bonus
 
@@ -80,6 +81,11 @@ files. Done so far:
 - **Minimap.** A square in the top-left corner shows the map around the
   player, who stays in the middle as a red dot with a line pointing where they
   look. The map scrolls under them, so it works for maps of any size.
+- **Mouse look.** Moving the mouse sideways turns the view. While the window
+  has the focus, the cursor is hidden and put back in the middle every
+  frame, so it stays in the window and turning never stops at the edge of
+  the screen. Switching to another window gives the cursor back; clicking
+  in the game takes it again.
 
 ### Scene file format
 
@@ -139,11 +145,6 @@ We used Claude (Anthropic) as an assistant during the project:
 - **Planning.** We split the work into small tasks in `PLAN.md` with clear
   "done when" checks, and kept it up to date.
 - **Tests.** AI helped write test maps.
-- **Bonus.** AI wrote the first version of the bonus files (square wall
-  collisions, the minimap, the `bonus` Makefile rule) and a test that walks
-  the player into walls to check the collisions.
-- **Example map.** AI made the dungeon map `maps/minecraft.cub` and generated
-  its four wall textures with a small script.
 - **Hard concepts.** AI explained the ideas we found hard, such as the DDA
   loop, the camera plane and the perpendicular wall distance, until we could
   explain them ourselves.

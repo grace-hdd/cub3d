@@ -6,7 +6,7 @@
 /*   By: grhaddad <grhaddad@student.42beirut.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:00:00 by grhaddad          #+#    #+#             */
-/*   Updated: 2026/12/09 12:00:00 by grhaddad         ###   ########.fr       */
+/*   Updated: 2026/12/09 01:35:06 by grhaddad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include "cub3d.h"
 
-/* minimap: a square in the top-left corner that scrolls with the player */
 # define MM_POS 16
 # define MM_SIZE 200
 # define MM_TILE 12
@@ -28,6 +27,14 @@
 # define MM_VOID 0x121212
 # define MM_PLAYER 0xE03C31
 
+# define MOUSE_SENS 0.0025
+# define MOUSE_JUMP 400
+
 void	draw_minimap(t_game *game);
+void	rotate_player(t_player *p, double a);
+int		mouse_capture(t_game *game);
+int		mouse_click(int button, int x, int y, t_game *game);
+int		mouse_release(t_game *game);
+void	mouse_look(t_game *game);
 
 #endif
