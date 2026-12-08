@@ -36,5 +36,6 @@ Add a new file here when a task is merged (name it `<id>-<name>.md`).
 | [7.2-bad-input.md](7.2-bad-input.md) | Bad-input tests; textures load before the window | Grace |
 | [7.3-leaks-and-norm.md](7.3-leaks-and-norm.md) | Leak, norm and relink check | Grace |
 | [7.4-window-behavior.md](7.4-window-behavior.md) | Focus loss clears held keys; minimize and resize | Grace |
+| [9.1-collisions-and-minimap.md](9.1-collisions-and-minimap.md) | Bonus: `make bonus` rule, square wall collisions, scrolling minimap | Grace |
 
 Note about norminette: every file now carries the 42 header, and `norminette src inc libft` is clean with no exception (checked in 7.3). "Done by" matches the Progress table in `PLAN.md`.

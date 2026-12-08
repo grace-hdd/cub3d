@@ -26,6 +26,11 @@ Movement is based on the time between frames (`gettimeofday`), so the
 player moves at the same speed on a fast machine and a slow one. The player
 cannot walk through walls.
 
+The example map `maps/minecraft.cub` is an underground dungeon in a blocky
+voxel style: four rooms with pillars, joined by corridors, with cobblestone,
+mossy cobblestone, stone brick and mossy stone brick walls. The textures were
+made for this project (16 x 16 pixel art, scaled to 128 x 128).
+
 ## Instructions
 
 ### Requirements
@@ -57,6 +62,9 @@ make bonus  # builds cub3D with the bonus part (see below)
 | `A` / `D` | move left / right |
 | `←` / `→` | turn left / right |
 | `ESC` or the window's close button | quit |
+
+With `make bonus`, a minimap in the top-left corner shows the map around the
+player (see Bonus below).
 
 ### Bonus
 
@@ -130,10 +138,15 @@ We used Claude (Anthropic) as an assistant during the project:
 
 - **Planning.** We split the work into small tasks in `PLAN.md` with clear
   "done when" checks, and kept it up to date.
-- **Tests.** AI helped write test maps
+- **Tests.** AI helped write test maps.
+- **Bonus.** AI wrote the first version of the bonus files (square wall
+  collisions, the minimap, the `bonus` Makefile rule) and a test that walks
+  the player into walls to check the collisions.
+- **Example map.** AI made the dungeon map `maps/minecraft.cub` and generated
+  its four wall textures with a small script.
 - **Hard concepts.** AI explained the ideas we found hard, such as the DDA
   loop, the camera plane and the perpendicular wall distance, until we could
   explain them ourselves.
 
-We wrote, read and tested all the code that is in the project ourselves, and
-each of us can explain every part of it.
+We read and tested all the code that is in the project ourselves, and each
+of us can explain every part of it.
