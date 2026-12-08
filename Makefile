@@ -18,21 +18,48 @@ INCLUDES = -Iinc -I$(LIBFT_DIR) -I$(MLX_DIR)
 LDFLAGS = $(LIBFT) $(MLX) -lXext -lX11 -lm
 
 HEADERS = inc/cub3d.h
+BONUS_HEADERS = $(HEADERS) inc/cub3d_bonus.h
 
-SRCS = main.c \
+COMMON = main.c \
 	parsing/check_args.c parsing/read_file.c parsing/parse_texture.c \
 	parsing/parse_color.c parsing/parse_elements.c parsing/parse_utils.c \
 	parsing/parse_map.c parsing/parse_map_utils.c parsing/parse_player.c parsing/parse_element_checks.c \
 	parsing/check_map.c \
-	render/player_view.c render/window.c render/textures.c render/events.c render/input.c render/background.c render/walls.c render/wall_texture.c render/raycast.c render/move.c\
+	render/player_view.c render/window.c render/textures.c render/input.c render/background.c render/walls.c render/wall_texture.c render/raycast.c \
 	utils/error.c utils/get_next_line.c utils/get_next_line_utils.c
 
+SRCS = $(COMMON) render/events.c render/move.c
+BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c
+
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
+BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
 
-all: $(NAME)
+# both builds make the same cub3D; the stamp files remember which one it is,
+# so `make` after `make bonus` (or the other way) relinks, and running the
+# same rule twice does nothing
+ifeq ($(wildcard $(NAME)),)
+$(shell rm -f $(OBJ_DIR)/.mandatory $(OBJ_DIR)/.bonus)
+endif
 
-$(NAME): $(LIBFT) $(MLX) $(OBJS)
+all: $(OBJ_DIR)/.mandatory
+
+$(NAME): $(OBJ_DIR)/.mandatory
+
+$(OBJ_DIR)/.mandatory: $(LIBFT) $(MLX) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) -o $(NAME)
+	@rm -f $(OBJ_DIR)/.bonus
+	@touch $@
+
+bonus: $(OBJ_DIR)/.bonus
+
+$(OBJ_DIR)/.bonus: $(LIBFT) $(MLX) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(LDFLAGS) -o $(NAME)
+	@rm -f $(OBJ_DIR)/.mandatory
+	@touch $@
+
+$(OBJ_DIR)/%_bonus.o: $(SRC_DIR)/%_bonus.c $(BONUS_HEADERS)
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
 	@mkdir -p $(dir $@)
@@ -55,4 +82,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re

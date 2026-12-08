@@ -36,10 +36,11 @@ included in `minilibx-linux/` and is built by the Makefile.
 ### Build
 
 ```sh
-make        # builds libft, MiniLibX and cub3D
+make        # buwilds libft, MiniLibX and cub3D
 make clean  # removes object files
 make fclean # also removes cub3D and libft.a
 make re     # fclean + all
+make bonus  # builds cub3D with the bonus part (see below)
 ```
 
 ### Run
@@ -56,6 +57,21 @@ make re     # fclean + all
 | `A` / `D` | move left / right |
 | `←` / `→` | turn left / right |
 | `ESC` or the window's close button | quit |
+
+### Bonus
+
+`make bonus` builds the same `cub3D` binary with the bonus part; `make` goes
+back to the mandatory one. The bonus files are the `*_bonus.c` / `*_bonus.h`
+files. Done so far:
+
+- **Wall collisions.** The player is a small square (0.2 from its center to
+  each side). A move is refused if any corner of that square would be inside
+  a wall, so the player cannot clip into the corner where two walls meet.
+  Each axis is checked on its own, so walking into a wall at an angle slides
+  along it.
+- **Minimap.** A square in the top-left corner shows the map around the
+  player, who stays in the middle as a red dot with a line pointing where they
+  look. The map scrolls under them, so it works for maps of any size.
 
 ### Scene file format
 

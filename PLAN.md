@@ -136,6 +136,13 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 ## Phase 9 – Bonus (decide after Phase 8)
 Candidates: wall collisions (partly done in 6.2), minimap, mouse look, doors, animated sprites. Bonus files must be `*_bonus.c/.h` and need a `bonus` Makefile rule.
 
+| ID | Task | Driver | Done when |
+|---|---|---|---|
+| 9.1 | `make bonus` rule; wall collisions with the player's whole square (`move_bonus.c`); scrolling minimap (`minimap_bonus.c`) | Grace | no clipping into wall corners, minimap follows the player, norm clean, no relink ✅ **DONE (Grace)** (see `explain/9.1-collisions-and-minimap.md`) |
+| 9.2 | Mouse look | | |
+| 9.3 | Doors that open and close | | |
+| 9.4 | Animated sprites | | |
+
 ## Order
 Phase 0 comes first. Then:
 ```
