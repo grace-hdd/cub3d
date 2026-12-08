@@ -30,6 +30,8 @@ The example map `maps/minecraft.cub` is an underground dungeon in a blocky
 voxel style: four rooms with pillars, joined by corridors, with cobblestone,
 mossy cobblestone, stone brick and mossy stone brick walls. The textures were
 made for this project (16 x 16 pixel art, scaled to 128 x 128).
+`maps/minecraft_big.cub` is a bigger dungeon (58 x 32): 13 rooms joined by
+winding corridors, with an irregular outline (spaces outside the walls).
 
 ## Instructions
 
@@ -51,7 +53,8 @@ make bonus  # builds cub3D with the bonus part (see below)
 ### Run
 
 ```sh
-./cub3D maps/minecraft.cub
+./cub3D maps/minecraft.cub       # small dungeon
+./cub3D maps/minecraft_big.cub   # big dungeon (best with make bonus: minimap)
 ```
 
 ### Controls
