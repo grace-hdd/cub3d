@@ -62,6 +62,9 @@ static void	destroy_textures(t_game *game)
 		game->textures[i].ptr = NULL;
 		i++;
 	}
+	if (game->door.ptr)
+		mlx_destroy_image(game->mlx, game->door.ptr);
+	game->door.ptr = NULL;
 }
 
 void	destroy_window(t_game *game)

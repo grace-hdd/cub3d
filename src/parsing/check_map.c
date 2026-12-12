@@ -47,5 +47,5 @@ int	check_map_closed(t_game *game)
 		}
 		y++;
 	}
-	return (0);
+	return (check_doors(game));
 }

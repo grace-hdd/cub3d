@@ -21,6 +21,10 @@ static int	cell_color(t_game *game, double wx, double wy)
 	c = game->map.grid[(int)wy][(int)wx];
 	if (c == '1')
 		return (MM_WALL);
+	if (c == 'D')
+		return (MM_DOOR);
+	if (c == 'O')
+		return (MM_OPEN);
 	if (c == ' ')
 		return (MM_VOID);
 	return (MM_FLOOR);

@@ -28,8 +28,9 @@ COMMON = main.c \
 	render/player_view.c render/window.c render/textures.c render/input.c render/background.c render/walls.c render/wall_texture.c render/raycast.c \
 	utils/error.c utils/get_next_line.c utils/get_next_line_utils.c
 
-SRCS = $(COMMON) render/events.c render/move.c
-BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c render/mouse_bonus.c
+SRCS = $(COMMON) render/events.c render/move.c parsing/map_chars.c render/map_cells.c
+BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c render/mouse_bonus.c \
+	parsing/map_chars_bonus.c render/map_cells_bonus.c render/door_bonus.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))

@@ -106,6 +106,8 @@ typedef struct s_input
 	int	right;
 	int	mouse;
 	int	mouse_x;
+	int	door;
+	int	door_held;
 }			t_input;
 
 typedef struct s_game
@@ -114,6 +116,7 @@ typedef struct s_game
 	void		*win;
 	t_img		img;
 	t_img		textures[NB_TEX];
+	t_img		door;
 	t_config	cfg;
 	t_map		map;
 	t_player	player;
@@ -157,6 +160,8 @@ int		map_end(t_game *game);
 int		map_width(t_game *game, int end);
 void	copy_row(t_game *game, int row, int width);
 int		is_element_line(char *line);
+int		is_map_char(char c);
+int		check_doors(t_game *game);
 
 /* render */
 void	init_player_view(t_game *game);
@@ -167,6 +172,7 @@ void	destroy_window(t_game *game);
 int		load_textures(t_game *game);
 int		wall_texture_index(t_ray *ray);
 t_img	*wall_texture(t_game *game, t_ray *ray);
+int		load_door_texture(t_game *game);
 int		texture_pixel(t_img *tex, int x, int y);
 int		close_game(t_game *game);
 int		key_press(int keycode, t_game *game);

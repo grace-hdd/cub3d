@@ -12,12 +12,6 @@
 
 #include "cub3d.h"
 
-static int	valid_char(char c)
-{
-	return (c == '0' || c == '1' || c == 'N'
-		|| c == 'S' || c == 'E' || c == 'W' || c == ' ');
-}
-
 int	valid_line(char *line)
 {
 	int	i;
@@ -27,7 +21,7 @@ int	valid_line(char *line)
 	i = 0;
 	while (line[i])
 	{
-		if (!valid_char(line[i]))
+		if (!is_map_char(line[i]))
 			return (0);
 		i++;
 	}

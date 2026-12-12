@@ -43,9 +43,10 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 7.4 window behavior | Abdullah | **Grace** | taken by Grace; fixed a key staying held after switching windows (`FocusOut` hook clears the keys); resize can't crash; minimize checked on a school machine 2026-12-12 by Abdullah (GNOME: minimize/restore OK, held key cleared, border cannot be resized) |
 | 9.1 collisions + minimap | Grace | Grace | bonus |
 | 9.2 mouse look | Grace | Grace | bonus |
+| 9.3 doors | Grace | Grace | bonus |
 | 8.1 README | Grace | Grace | Description, Instructions (build, run, controls, `.cub` format, tests), Resources and how AI was used |
 
-Count: mandatory 32 of 33 tasks done (Abdullah 16, Grace 16), bonus 2 of 4 (Grace 2). Left: 8.2 (both), 9.3 and 9.4 (not assigned). Next: 8.2 (both).
+Count: mandatory 32 of 33 tasks done (Abdullah 16, Grace 16), bonus 3 of 4 (Grace 3). Left: 8.2 (both), 9.4 (not assigned). Next: 8.2 (both).
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
@@ -142,7 +143,7 @@ Candidates: wall collisions (partly done in 6.2), minimap, mouse look, doors, an
 |---|---|---|---|
 | 9.1 | `make bonus` rule; wall collisions with the player's whole square (`move_bonus.c`); scrolling minimap (`minimap_bonus.c`) | Grace | no clipping into wall corners, minimap follows the player, norm clean, no relink ✅ **DONE (Grace)** (see `explain/9.1-collisions-and-minimap.md`) |
 | 9.2 | Mouse look (`mouse_bonus.c`): turn with the mouse, cursor hidden and kept in the window while it has the focus | Grace | moving the mouse turns the view at any speed, the cursor is given back on focus loss, norm clean ✅ **DONE (Grace)** (see `explain/9.2-mouse-look.md`) |
-| 9.3 | Doors that open and close | | |
+| 9.3 | Doors that open and close: `D` in the map (bonus only), `E` toggles the door in front, door texture, minimap colors (`door_bonus.c`, `map_chars_bonus.c`, `map_cells_bonus.c`) | Grace | doors block view and movement when closed, open with `E`, cannot close on the player, a door without walls on two opposite sides is rejected, mandatory still rejects `D`, norm clean, no leaks ✅ **DONE (Grace)** (see `explain/9.3-doors.md`) |
 | 9.4 | Animated sprites | | |
 
 ## Order

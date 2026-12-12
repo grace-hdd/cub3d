@@ -30,11 +30,6 @@ int	wall_texture_index(t_ray *ray)
 	return (NO);
 }
 
-t_img	*wall_texture(t_game *game, t_ray *ray)
-{
-	return (&game->textures[wall_texture_index(ray)]);
-}
-
 int	texture_pixel(t_img *tex, int x, int y)
 {
 	return (*(unsigned int *)(tex->addr + y * tex->line_len

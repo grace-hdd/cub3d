@@ -37,6 +37,7 @@ static int	render_frame(t_game *game)
 	if (dt > 0.1)
 		dt = 0.1;
 	mouse_look(game);
+	use_door(game);
 	move_player(game, dt);
 	draw_background(game);
 	draw_walls(game);
@@ -47,8 +48,8 @@ static int	render_frame(t_game *game)
 
 void	run_game(t_game *game)
 {
-	mlx_hook(game->win, 2, 1L << 0, key_press, game);
-	mlx_hook(game->win, 3, 1L << 1, key_release, game);
+	mlx_hook(game->win, 2, 1L << 0, door_key_press, game);
+	mlx_hook(game->win, 3, 1L << 1, door_key_release, game);
 	mlx_hook(game->win, 4, 1L << 2, mouse_click, game);
 	mlx_hook(game->win, 9, 1L << 21, mouse_capture, game);
 	mlx_hook(game->win, 10, 1L << 21, mouse_release, game);

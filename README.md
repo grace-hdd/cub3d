@@ -55,6 +55,7 @@ make bonus  # builds cub3D with the bonus part (see below)
 ```sh
 ./cub3D maps/minecraft.cub       # small dungeon
 ./cub3D maps/minecraft_big.cub   # big dungeon (best with make bonus: minimap)
+./cub3D maps/doors.cub           # small dungeon with doors (make bonus only)
 ```
 
 ### Controls
@@ -64,6 +65,7 @@ make bonus  # builds cub3D with the bonus part (see below)
 | `W` / `S` | move forward / backward |
 | `A` / `D` | move left / right |
 | `←` / `→` | turn left / right |
+| `E` (bonus) | open / close the door in front of you |
 | `ESC` or the window's close button | quit |
 
 With `make bonus`, moving the mouse left or right also turns the view, and a
@@ -89,6 +91,12 @@ files. Done so far:
   frame, so it stays in the window and turning never stops at the edge of
   the screen. Switching to another window gives the cursor back; clicking
   in the game takes it again.
+- **Doors.** A `D` in the map is a closed door: it looks like a wooden door
+  (`textures/minecraft/door.xpm`) and blocks both the view and the player.
+  `E` opens the first door in front of you, up to 1.5 cells away; `E` again
+  closes it, unless you are standing in the doorway. A door must have a wall
+  on two opposite sides (left and right, or above and below). The mandatory
+  build rejects `D` like any other unknown character.
 
 ### Scene file format
 
@@ -117,6 +125,7 @@ C 225,30,0
   floor), `1` (wall), one player start `N`/`S`/`E`/`W` (the letter is the
   direction the player faces), and spaces. Every floor cell and the player cell
   must be closed in by walls. Empty lines inside the map are not allowed.
+  With `make bonus`, the map may also contain `D` (a door, see Bonus).
 
 ### Tests
 

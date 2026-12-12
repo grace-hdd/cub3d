@@ -13,7 +13,8 @@
 #include "cub3d.h"
 
 /*
-** loads the 4 .xpm files (paths checked by the parser) into mlx images;
+** loads the 4 .xpm files (paths checked by the parser) into mlx images,
+** then the door texture (bonus only);
 ** called before init_window, so a broken .xpm fails before any window opens
 */
 int	load_textures(t_game *game)
@@ -37,5 +38,5 @@ int	load_textures(t_game *game)
 			return (print_error("cannot read a texture buffer"));
 		i++;
 	}
-	return (0);
+	return (load_door_texture(game));
 }

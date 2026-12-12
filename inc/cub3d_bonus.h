@@ -26,9 +26,15 @@
 # define MM_FLOOR 0x2E2E2E
 # define MM_VOID 0x121212
 # define MM_PLAYER 0xE03C31
+# define MM_DOOR 0x8B5A2B
+# define MM_OPEN 0x4A3520
 
 # define MOUSE_SENS 0.0025
 # define MOUSE_JUMP 400
+
+# define KEY_E 101
+# define DOOR_REACH 1.5
+# define DOOR_TEX "textures/minecraft/door.xpm"
 
 void	draw_minimap(t_game *game);
 void	rotate_player(t_player *p, double a);
@@ -36,5 +42,8 @@ int		mouse_capture(t_game *game);
 int		mouse_click(int button, int x, int y, t_game *game);
 int		mouse_release(t_game *game);
 void	mouse_look(t_game *game);
+void	use_door(t_game *game);
+int		door_key_press(int keycode, t_game *game);
+int		door_key_release(int keycode, t_game *game);
 
 #endif

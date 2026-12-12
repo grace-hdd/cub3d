@@ -12,17 +12,6 @@
 
 #include "cub3d.h"
 
-/* walls, spaces and anything outside the grid stop the ray */
-int	is_wall(t_game *game, int x, int y)
-{
-	char	c;
-
-	if (x < 0 || y < 0 || x >= game->map.width || y >= game->map.height)
-		return (1);
-	c = game->map.grid[y][x];
-	return (c == '1' || c == ' ');
-}
-
 /* side_x: ray length to the first vertical grid line */
 static void	init_step_x(t_game *game, t_ray *ray)
 {
