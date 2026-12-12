@@ -9,7 +9,7 @@
 - **Commit on `main`, no task branches.** Commit a task only when its "Done when" is met, with the message `task <id> > <what>` (e.g. `task 2.1 > find the player`).
 - **Before every commit:** `norminette src inc` shows no errors (every file has the 42 header), `make` builds with `-Wall -Wextra -Werror`, no leaks.
 - **Understand before you commit.** If code was written with help (a teammate, a peer, or an AI tool), both of us must be able to explain every line. This is a graded rule.
-- **Leaks:** valgrind does not start on Abdullah's machine (glibc too new), so our test scripts compiled with AddressSanitizer (`-fsanitize=address`); they were removed with `tests/` before submission (still in git history). Do a final valgrind run on a school machine.
+- **Leaks:** valgrind does not start on Abdullah's machine (glibc too new), so our test scripts compiled with AddressSanitizer (`-fsanitize=address`); they were removed with `tests/` before submission (still in git history). The final valgrind run was done on a school machine on 2026-12-12 (see 7.3).
 
 ## Progress (who finished what)
 Updated from `git log`. "Planned" is the driver in the phase tables; the last column is who actually did it.
@@ -39,16 +39,18 @@ Updated from `git log`. "Planned" is the driver in the phase tables; the last co
 | 6.4 frame timing | Abdullah | **Grace** | taken by Grace; speeds are now per second |
 | 7.1 parser to game | Grace | Grace | already wired in `main.c`; new `irregular_nsew.cub` found 2 bugs: `copy_row` overflow, negative `tex_pos` (5.3) |
 | 7.2 bad input | Abdullah | **Grace** | taken by Grace; 22 new invalid maps, broken-XPM maps, argument and huge-map checks (55 in `run_parsing.sh`); textures now load before the window opens |
-| 7.3 leaks and norm | Grace | Grace | valgrind clean on parser and game (one MiniLibX-internal error, see explain); norm clean with headers everywhere; school-machine valgrind run still to do |
-| 7.4 window behavior | Abdullah | **Grace** | taken by Grace; fixed a key staying held after switching windows (`FocusOut` hook clears the keys); resize can't crash; minimize still to check by hand on a school machine |
+| 7.3 leaks and norm | Grace | Grace | valgrind clean on parser and game (one MiniLibX-internal error, see explain); norm clean with headers everywhere; school-machine valgrind run done 2026-12-12 by Abdullah (mandatory: 0 bytes in use at exit) |
+| 7.4 window behavior | Abdullah | **Grace** | taken by Grace; fixed a key staying held after switching windows (`FocusOut` hook clears the keys); resize can't crash; minimize checked on a school machine 2026-12-12 by Abdullah (GNOME: minimize/restore OK, held key cleared, border cannot be resized) |
+| 9.1 collisions + minimap | Grace | Grace | bonus |
+| 9.2 mouse look | Grace | Grace | bonus |
 | 8.1 README | Grace | Grace | Description, Instructions (build, run, controls, `.cub` format, tests), Resources and how AI was used |
 
-Count: 32 of 33 tasks done (Abdullah 16, Grace 16). Left: both 1 (8.2). Next: 8.2 (both).
+Count: mandatory 32 of 33 tasks done (Abdullah 16, Grace 16), bonus 2 of 4 (Grace 2). Left: 8.2 (both), 9.3 and 9.4 (not assigned). Next: 8.2 (both).
 
 ## Open issues
 - ~~norminette~~ fixed: `parse_map.c` split into `parse_map.c` + `parse_map_utils.c`, `player_view.c` header realigned, CRLF line endings removed from 3 files. `norminette src inc` now reports only `INVALID_HEADER` (on files without the 42 header).
 - ~~Header rule is inconsistent~~ fixed: every file in `src` and `inc` now has the 42 header; `norminette src inc libft` is all `OK!` (checked in 7.3).
-- Final valgrind run on a school machine (valgrind does not start on Abdullah's machine; it works on Grace's and was used in 7.2).
+- ~~Final valgrind run on a school machine~~ done 2026-12-12: mandatory frees every block (games and all 40 error cases); bonus has 0 bytes lost but 31,567 bytes "still reachable" inside libX11/libXcursor, caused by MiniLibX's `mlx_mouse_hide` (see `explain/7.3-leaks-and-norm.md`).
 - Decided in 7.2: no spaces inside a color (`F 1, 2, 3` → `Error`).
 - ~~To decide: a map file named only `.cub` is accepted~~ decided: rejected, also inside a folder (`maps/.cub`) (`has_cub_extension` in `check_args.c`).
 - ~~`tests/maps/{empty,sample,valid_min}.cub` are old stubs and unused~~ deleted.
@@ -124,8 +126,8 @@ Notes for the next phases (from what 0.1-1.1 taught us):
 |---|---|---|---|
 | 7.1 | Connect parser to game (replace the hard-coded map) | Grace | our test maps run ✅ **DONE (Grace)** (see `explain/7.1-parser-to-game.md`) |
 | 7.2 | Bad-input test run: empty file, no player, open map, bad colors, missing texture, huge map, directory as argument | Grace (planned: Abdullah) | never crashes, always `Error\n` + message ✅ **DONE (Grace)** (see `explain/7.2-bad-input.md`) |
-| 7.3 | Full leak check, valgrind run on a school machine, norminette on all files, `make re` clean, Makefile does not relink | Grace | zero leaks, zero norm errors (ignoring `INVALID_HEADER`) ✅ **DONE (Grace)** (see `explain/7.3-leaks-and-norm.md`; school-machine valgrind run still to do) |
-| 7.4 | Window behavior: minimize, switch windows, resize | Grace (planned: Abdullah) | stays smooth ✅ **DONE (Grace)** (see `explain/7.4-window-behavior.md`; minimize to check by hand on a school machine) |
+| 7.3 | Full leak check, valgrind run on a school machine, norminette on all files, `make re` clean, Makefile does not relink | Grace | zero leaks, zero norm errors (ignoring `INVALID_HEADER`) ✅ **DONE (Grace)** (see `explain/7.3-leaks-and-norm.md`; school-machine valgrind run done 2026-12-12) |
+| 7.4 | Window behavior: minimize, switch windows, resize | Grace (planned: Abdullah) | stays smooth ✅ **DONE (Grace)** (see `explain/7.4-window-behavior.md`; minimize checked on a school machine 2026-12-12) |
 
 ## Phase 8 – README and defense prep
 | ID | Task | Driver | Done when |
