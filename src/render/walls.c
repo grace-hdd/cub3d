@@ -83,6 +83,7 @@ void	draw_walls(t_game *game)
 	{
 		cast_ray(game, x, &ray);
 		draw_wall_line(game, x, &ray);
+		game->zbuf[x] = ray.perp_dist;
 		x++;
 	}
 }

@@ -49,4 +49,6 @@ void	free_game(t_game *game)
 		free(game->map.grid[i++]);
 	free(game->map.grid);
 	game->map.grid = NULL;
+	free(game->sprites);
+	game->sprites = NULL;
 }

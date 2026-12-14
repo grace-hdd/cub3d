@@ -12,9 +12,10 @@
 
 #include "cub3d.h"
 
+/* everything but a wall or a space must be closed in (bonus: D and T too) */
 static int	is_walkable(char c)
 {
-	return (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W');
+	return (c != '1' && c != ' ');
 }
 
 static int	neighbor_ok(t_game *game, int x, int y)

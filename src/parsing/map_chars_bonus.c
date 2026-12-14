@@ -12,11 +12,11 @@
 
 #include "cub3d_bonus.h"
 
-/* the bonus map also accepts D, a closed door */
+/* the bonus map also accepts D (a closed door) and the sprites:
+   T (torch), G (gem), B (barrel), P (pillar) */
 int	is_map_char(char c)
 {
-	return (c == '0' || c == '1' || c == 'N' || c == 'S'
-		|| c == 'E' || c == 'W' || c == ' ' || c == 'D');
+	return (c != '\0' && ft_strchr("01NSEW DTGBP", c) != NULL);
 }
 
 static char	cell_at(t_game *game, int x, int y)

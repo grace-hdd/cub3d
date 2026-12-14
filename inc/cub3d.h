@@ -43,6 +43,7 @@
 # define MOVE_SPEED 3.0
 # define MARGIN 0.2
 # define ROT_SPEED 2.0
+# define NB_SPR_TEX 10
 
 typedef struct s_config
 {
@@ -96,6 +97,15 @@ typedef struct s_ray
 	double	perp_dist;
 }			t_ray;
 
+typedef struct s_sprite
+{
+	double	x;
+	double	y;
+	double	dist;
+	int		tex;
+	int		nb_frames;
+}			t_sprite;
+
 typedef struct s_input
 {
 	int	w;
@@ -117,6 +127,12 @@ typedef struct s_game
 	t_img		img;
 	t_img		textures[NB_TEX];
 	t_img		door;
+	t_img		spr_tex[NB_SPR_TEX];
+	t_sprite	*sprites;
+	int			nb_sprites;
+	int			gems;
+	int			nb_gems;
+	double		zbuf[WIN_W];
 	t_config	cfg;
 	t_map		map;
 	t_player	player;
@@ -172,7 +188,7 @@ void	destroy_window(t_game *game);
 int		load_textures(t_game *game);
 int		wall_texture_index(t_ray *ray);
 t_img	*wall_texture(t_game *game, t_ray *ray);
-int		load_door_texture(t_game *game);
+int		load_bonus_textures(t_game *game);
 int		texture_pixel(t_img *tex, int x, int y);
 int		close_game(t_game *game);
 int		key_press(int keycode, t_game *game);

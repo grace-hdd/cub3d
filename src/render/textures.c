@@ -14,7 +14,7 @@
 
 /*
 ** loads the 4 .xpm files (paths checked by the parser) into mlx images,
-** then the door texture (bonus only);
+** then the door and torch textures (bonus only);
 ** called before init_window, so a broken .xpm fails before any window opens
 */
 int	load_textures(t_game *game)
@@ -38,5 +38,5 @@ int	load_textures(t_game *game)
 			return (print_error("cannot read a texture buffer"));
 		i++;
 	}
-	return (load_door_texture(game));
+	return (load_bonus_textures(game));
 }

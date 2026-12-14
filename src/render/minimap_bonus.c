@@ -25,6 +25,12 @@ static int	cell_color(t_game *game, double wx, double wy)
 		return (MM_DOOR);
 	if (c == 'O')
 		return (MM_OPEN);
+	if (c == 'T')
+		return (MM_TORCH);
+	if (c == 'G')
+		return (MM_GEM);
+	if (c == 'B' || c == 'P')
+		return (MM_PROP);
 	if (c == ' ')
 		return (MM_VOID);
 	return (MM_FLOOR);

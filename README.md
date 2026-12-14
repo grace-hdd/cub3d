@@ -56,6 +56,9 @@ make bonus  # builds cub3D with the bonus part (see below)
 ./cub3D maps/minecraft.cub       # small dungeon
 ./cub3D maps/minecraft_big.cub   # big dungeon (best with make bonus: minimap)
 ./cub3D maps/doors.cub           # small dungeon with doors (make bonus only)
+./cub3D maps/torches.cub         # doors and animated torches (make bonus only)
+./cub3D maps/treasure.cub        # find the 8 gems: everything above (make bonus only)
+./cub3D maps/dungeon.cub         # the full game: 6 areas, 8 doors, 12 gems (make bonus only)
 ```
 
 ### Controls
@@ -97,6 +100,16 @@ files. Done so far:
   closes it, unless you are standing in the doorway. A door must have a wall
   on two opposite sides (left and right, or above and below). The mandatory
   build rejects `D` like any other unknown character.
+- **Animated sprites.** A `T` in the map is a torch: a burning brazier
+  standing in the middle of a floor cell, with a flame that flickers
+  (4 frames, `textures/minecraft/torch_0.xpm` to `torch_3.xpm`). Torches
+  are hidden behind walls, drawn far to near, and block the player but not
+  the view. Like `D`, the mandatory build rejects `T`.
+- **More sprites and collectibles.** `B` is a barrel and `P` a stone pillar
+  (still pictures that block the player). `G` is a spinning gem: walk over
+  it to pick it up. A counter under the minimap shows `Gems: 3 / 8`, then
+  `All gems found!`. On the minimap, torches are orange, gems cyan, barrels
+  and pillars purple.
 
 ### Scene file format
 
@@ -125,7 +138,8 @@ C 225,30,0
   floor), `1` (wall), one player start `N`/`S`/`E`/`W` (the letter is the
   direction the player faces), and spaces. Every floor cell and the player cell
   must be closed in by walls. Empty lines inside the map are not allowed.
-  With `make bonus`, the map may also contain `D` (a door, see Bonus).
+  With `make bonus`, the map may also contain `D` (a door), `T` (a torch),
+  `G` (a gem), `B` (a barrel) and `P` (a pillar), see Bonus.
 
 ### Tests
 

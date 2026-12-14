@@ -12,12 +12,19 @@
 
 #include "cub3d_bonus.h"
 
+/* walls and closed doors block (is_wall), and so do torches, barrels
+   and pillars */
+static int	blocks(t_game *game, int x, int y)
+{
+	return (is_wall(game, x, y) || sprite_blocks(game->map.grid[y][x]));
+}
+
 static int	hits_wall(t_game *game, double x, double y)
 {
-	return (is_wall(game, (int)(x - MARGIN), (int)(y - MARGIN))
-		|| is_wall(game, (int)(x + MARGIN), (int)(y - MARGIN))
-		|| is_wall(game, (int)(x - MARGIN), (int)(y + MARGIN))
-		|| is_wall(game, (int)(x + MARGIN), (int)(y + MARGIN)));
+	return (blocks(game, (int)(x - MARGIN), (int)(y - MARGIN))
+		|| blocks(game, (int)(x + MARGIN), (int)(y - MARGIN))
+		|| blocks(game, (int)(x - MARGIN), (int)(y + MARGIN))
+		|| blocks(game, (int)(x + MARGIN), (int)(y + MARGIN)));
 }
 
 static void	try_move(t_game *game, double dx, double dy)

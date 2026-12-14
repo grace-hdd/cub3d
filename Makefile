@@ -30,7 +30,9 @@ COMMON = main.c \
 
 SRCS = $(COMMON) render/events.c render/move.c parsing/map_chars.c render/map_cells.c
 BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c render/mouse_bonus.c \
-	parsing/map_chars_bonus.c render/map_cells_bonus.c render/door_bonus.c
+	parsing/map_chars_bonus.c render/map_cells_bonus.c render/door_bonus.c \
+	render/sprite_bonus.c render/sprite_load_bonus.c \
+	render/sprite_kind_bonus.c render/gems_bonus.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))

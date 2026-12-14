@@ -39,10 +39,14 @@ static int	render_frame(t_game *game)
 	mouse_look(game);
 	use_door(game);
 	move_player(game, dt);
+	collect_gems(game);
 	draw_background(game);
 	draw_walls(game);
+	draw_sprites(game);
 	draw_minimap(game);
+	draw_hud(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->img.ptr, 0, 0);
+	put_hud(game);
 	return (0);
 }
 

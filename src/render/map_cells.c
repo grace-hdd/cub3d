@@ -28,8 +28,8 @@ t_img	*wall_texture(t_game *game, t_ray *ray)
 	return (&game->textures[wall_texture_index(ray)]);
 }
 
-/* no door texture in the mandatory part */
-int	load_door_texture(t_game *game)
+/* no door or torch textures in the mandatory part */
+int	load_bonus_textures(t_game *game)
 {
 	(void)game;
 	return (0);

@@ -31,7 +31,8 @@ t_img	*wall_texture(t_game *game, t_ray *ray)
 	return (&game->textures[wall_texture_index(ray)]);
 }
 
-int	load_door_texture(t_game *game)
+/* the door texture, then the torch frames and the torch list */
+int	load_bonus_textures(t_game *game)
 {
 	t_img	*tex;
 
@@ -44,5 +45,5 @@ int	load_door_texture(t_game *game)
 			&tex->endian);
 	if (!tex->addr)
 		return (print_error("cannot read the door texture buffer"));
-	return (0);
+	return (load_sprites(game));
 }
