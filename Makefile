@@ -5,6 +5,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -std=gnu17
 
 SRC_DIR = src
+BONUS_DIR = bonus
 OBJ_DIR = obj
 
 LIBFT_DIR = libft
@@ -14,11 +15,12 @@ MLX_DIR = minilibx-linux
 MLX = $(MLX_DIR)/libmlx.a
 
 INCLUDES = -Iinc -I$(LIBFT_DIR) -I$(MLX_DIR)
+BONUS_INCLUDES = $(INCLUDES) -I$(BONUS_DIR)/inc
 
 LDFLAGS = $(LIBFT) $(MLX) -lXext -lX11 -lm
 
 HEADERS = inc/cub3d.h
-BONUS_HEADERS = $(HEADERS) inc/cub3d_bonus.h
+BONUS_HEADERS = $(HEADERS) $(BONUS_DIR)/inc/cub3d_bonus.h
 
 COMMON = main.c \
 	parsing/check_args.c parsing/read_file.c parsing/parse_texture.c \
@@ -29,13 +31,14 @@ COMMON = main.c \
 	utils/error.c utils/get_next_line.c utils/get_next_line_utils.c
 
 SRCS = $(COMMON) render/events.c render/move.c parsing/map_chars.c render/map_cells.c
-BONUS_SRCS = $(COMMON) render/events_bonus.c render/move_bonus.c render/minimap_bonus.c render/mouse_bonus.c \
+BONUS_SRCS = render/events_bonus.c render/move_bonus.c render/minimap_bonus.c render/mouse_bonus.c \
 	parsing/map_chars_bonus.c render/map_cells_bonus.c render/door_bonus.c \
 	render/sprite_bonus.c render/sprite_load_bonus.c \
 	render/sprite_kind_bonus.c render/gems_bonus.c
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
-BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(BONUS_SRCS:.c=.o))
+BONUS_OBJS = $(addprefix $(OBJ_DIR)/, $(COMMON:.c=.o)) \
+	$(addprefix $(OBJ_DIR)/$(BONUS_DIR)/, $(BONUS_SRCS:.c=.o))
 
 ifeq ($(wildcard $(NAME)),)
 $(shell rm -f $(OBJ_DIR)/.mandatory $(OBJ_DIR)/.bonus)
@@ -57,9 +60,9 @@ $(OBJ_DIR)/.bonus: $(LIBFT) $(MLX) $(BONUS_OBJS)
 	@rm -f $(OBJ_DIR)/.mandatory
 	@touch $@
 
-$(OBJ_DIR)/%_bonus.o: $(SRC_DIR)/%_bonus.c $(BONUS_HEADERS)
+$(OBJ_DIR)/$(BONUS_DIR)/%.o: $(BONUS_DIR)/src/%.c $(BONUS_HEADERS)
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) $(BONUS_INCLUDES) -c $< -o $@
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS)
 	@mkdir -p $(dir $@)

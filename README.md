@@ -78,8 +78,9 @@ below). Click in the window if the mouse does not turn the view yet.
 ### Bonus
 
 `make bonus` builds the same `cub3D` binary with the bonus part; `make` goes
-back to the mandatory one. The bonus files are the `*_bonus.c` / `*_bonus.h`
-files. Done so far:
+back to the mandatory one. The bonus-only files (`*_bonus.c` / `*_bonus.h`)
+live in `bonus/`, with the same layout as `src/` and `inc/`; everything else
+is shared with the mandatory part. Done so far:
 
 - **Wall collisions.** The player is a small square (0.2 from its center to
   each side). A move is refused if any corner of that square would be inside
