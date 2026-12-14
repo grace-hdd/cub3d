@@ -175,6 +175,3 @@ We used Claude (Anthropic) as an assistant during the project:
 - **Hard concepts.** AI explained the ideas we found hard, such as the DDA
   loop, the camera plane and the perpendicular wall distance, until we could
   explain them ourselves.
-
-We read and tested all the code that is in the project ourselves, and each
-of us can explain every part of it.
